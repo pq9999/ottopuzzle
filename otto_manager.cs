@@ -2,14 +2,18 @@
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
-public class otto_death : Monobehaviour 
+public class otto_manager : Monobehaviour 
 {
-    //Game other stuff
-    //Controls his death and rebirth
+
+    //Controls his death 
+    //the game over and win stuff
     [SerializeField] private GameObject gameOverScreen;
+    [SerializeField] private GameObject gameWinScreen;
+    
     void Start()
     {
         gameOverScreen.SetActive(false);
+        gameWinScreen.SetActive(false);
     }
 
     public void TriggerGameOver()
@@ -18,6 +22,12 @@ public class otto_death : Monobehaviour
 
         Time.timeScale = 0f;
     }
+
+    public void TriggerGameWin()
+    {
+        gameWinScreen.SetActive(true);
+
+        Time.timeScale = 0f;
 
     private void Update()
     {
@@ -37,6 +47,20 @@ public class otto_death : Monobehaviour
         {
             Object.FindAnyObjectByType<otto_manager>().TriggerGameOver();
         }
+    }
+
+        private void //(win condition here)
+    {
+        if (collision.gameObject.tag == "player")
+        {
+            Object.FindAnyObjectByType<game_manager>().TriggerGameWin();
+        }
+    }
+
+    //to load next level
+    public void LoadScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
     }
 
 }
